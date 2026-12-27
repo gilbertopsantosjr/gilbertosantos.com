@@ -1,3 +1,5 @@
+import PromptfyVideo from './PromptfyVideo'
+
 // Promptfy, the prompt library product.
 export default function PromptfySection() {
   return (
@@ -12,6 +14,7 @@ export default function PromptfySection() {
             <a className="btn" href="https://promptfy.it">
               Try Promptfy free
             </a>
+            <PromptfyVideo />
             <a className="link" href="#contact">
               Set it up for a team
             </a>

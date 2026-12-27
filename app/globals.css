@@ -1082,4 +1082,80 @@ figcaption {
   cursor: default;
 }
 
+/* Promptfy intro video */
+.rose .btn.watch {
+  gap: 12px;
+  background: none;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.rose .btn.watch:hover {
+  background: var(--ink);
+  color: #fff;
+}
+html:has(dialog.video[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+dialog.video {
+  /* never taller than the screen: 180px is the room for the title, the link and the margins */
+  width: min(1100px, 100vw - 32px, (100dvh - 180px) * 16 / 9);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--panel);
+  color: #fff;
+}
+dialog.video::backdrop {
+  background: rgba(22, 11, 32, 0.86);
+}
+dialog.video .inner {
+  padding: 8px 20px 12px;
+}
+dialog.video .bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+dialog.video button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -12px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+dialog.video button:hover {
+  color: var(--rose);
+}
+dialog.video :focus-visible {
+  outline-color: var(--rose);
+}
+dialog.video .frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+dialog.video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+dialog.video a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 16px;
+}
+
 @tailwind utilities;
