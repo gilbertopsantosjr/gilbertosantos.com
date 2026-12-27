@@ -4,7 +4,7 @@ The company site for Gilberto Santos: AI consulting, software and training.
 
 ## Stack
 
-Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3 and three.js. Contact messages go through Resend, with Cloudflare Turnstile as the spam check.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 3 and three.js. Contact messages go through Resend, with Cloudflare Turnstile as the spam check.
 
 ## Run it
 
@@ -14,11 +14,21 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
+## Test it
+
+```bash
+npm run typecheck
+npm test             # unit tests
+npm run build && npm run test:e2e   # browser tests, against the production build
+```
+
+The first time, run `npx playwright install chromium`.
+
 ## Where things are
 
 | Path | What it holds |
 |---|---|
-| `app/page.tsx`, `app/partnership`, `app/training` | The three pages |
+| `app/(site)/` | The three pages, and the layout that adds the header and footer. The folder name is not part of the address |
 | `app/components/` | One file per section, plus the header, footer and contact form |
 | `app/components/ScrollStory.tsx` | Loads the 3D scene and connects it to the scroll position |
 | `app/components/scroll-story/scene.ts` | The three.js scene |
@@ -27,6 +37,7 @@ npm run build && npm start
 | `app/lib/contact.ts` | Topics shared by the form and the API |
 | `app/lib/metadata.ts` | Titles, canonical links and Open Graph data |
 | `app/api/contact/route.ts` | Checks and sends contact messages |
+| `docs/academy/spec.md` | The plan for the online academy |
 
 ## Environment variables
 

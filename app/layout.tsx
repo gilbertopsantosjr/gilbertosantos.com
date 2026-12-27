@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Inter_Tight } from 'next/font/google'
-import SiteFooter from '@/app/components/SiteFooter'
-import SiteHeader from '@/app/components/SiteHeader'
 import { SITE_URL } from '@/app/lib/metadata'
 import './globals.css'
 
@@ -29,12 +27,8 @@ export const viewport: Viewport = { themeColor: '#160b20' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
-      <body>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-      </body>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${interTight.variable}`}>
+      <body>{children}</body>
     </html>
   )
 }
